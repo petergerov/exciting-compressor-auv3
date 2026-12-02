@@ -18,11 +18,10 @@ bottom and neither solo is on.
 The bat switch with the red lamp in the header is **Power**. Down bypasses the whole effect, and
 the input passes through untouched. Hosts can bypass it too, and the switch follows.
 
-The **Natural** and **Excite** plates and the **Compressor** and **Presence EQ** sections have
-their own switches. Off takes that part out of the sound, crossfaded over 20 ms so it doesn't
-click, and dims it. The knobs stay where they are. These switches are automatable and are saved
-in presets. The solos below still play the excite path while it is switched off, so you can set
-it up before you bring it in.
+The **Compressor** and **Presence EQ** sections have their own switches. Off takes that part out
+of the sound, crossfaded over 20 ms so it doesn't click, and dims it. The knobs stay where they
+are. Both switches are automatable and are saved in presets. To take a whole path out, turn
+**Level** or **Blend** to the bottom.
 
 ## Output
 
