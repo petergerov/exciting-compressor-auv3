@@ -1,6 +1,6 @@
 # Natural
 
-The natural path is Lawrence Horn's first console channel: the dry signal at full level, with its
+**On the Mix plate, above Blend.** The natural path is Lawrence Horn's first console channel: the dry signal at full level, with its
 dynamics untouched. It is never compressed, never equalized and never delayed. The excite path is
 blended in under it, so this is what keeps a vocal sounding like a person.
 
@@ -8,10 +8,10 @@ blended in under it, so this is what keeps a vocal sounding like a person.
 
 | Control | Range | Default | What it does |
 |---|---|---|---|
-| **Level** | −∞ (mute) to +6 dB | 0 dB | How loud the dry path is in the sum. At the bottom of its travel it is muted. |
+| **Natural** | −∞ (mute) to +6 dB | 0 dB | How loud the dry path is in the sum. At the bottom of its travel it is muted. |
 
-The **Natural** lamp shows whether this path reaches the output. It goes dark when Level is at the
-bottom, **Excite Only** or **Warmth Only** is on, or the effect is bypassed.
+Natural doesn't change what goes into the compressor: the excite path always gets the full input.
+To change that, use **Input** on the Master plate (see [Output](output.md)).
 
 ## How to use it
 

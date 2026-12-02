@@ -1,8 +1,8 @@
-# Blend, Output and monitoring
+# Blend, Input, Output and monitoring
 
 ## Blend
 
-**Blend** is the fader Horn brought up "just enough". It sets how much of the excite path
+**On the Mix plate, under Natural.** **Blend** is the fader Horn brought up "just enough". It sets how much of the excite path
 (compressor, presence EQ and Warmth) reaches the mix, from −∞ (mute) to +6 dB. The default is
 −12 dB.
 
@@ -11,7 +11,7 @@ Bring it up from the bottom until the source steps forward, then stop. Most pres
 −22 dB (mix bus) and −8 dB (rock vocal).
 
 The **Excite** lamp shows whether this path reaches the output. It goes dark when Blend is at the
-bottom and neither solo is on.
+bottom and neither solo is on. The **Mix** lamp is lit while either path reaches the output.
 
 ## Power and section switches
 
@@ -21,13 +21,18 @@ the input passes through untouched. Hosts can bypass it too, and the switch foll
 The **Compressor** and **Presence EQ** sections have their own switches. Off takes that part out
 of the sound, crossfaded over 20 ms so it doesn't click, and dims it. The knobs stay where they
 are. Both switches are automatable and are saved in presets. To take a whole path out, turn
-**Level** or **Blend** to the bottom.
+**Natural** or **Blend** to the bottom.
 
-## Output
+## Input and Output (Master plate)
 
 | Control | Range | Default | What it does |
 |---|---|---|---|
+| **Input** | −20 to +20 dB | 0 dB | Trims the level into both paths, so it also sets how hard the compressor works. The IN meter reads after it. |
 | **Output** | −24 to +12 dB | 0 dB | Trims the sum of both paths. A few presets use −1 to −2 dB to make up for the level the excite path adds. |
+
+Factory presets leave **Input** where it is: it belongs to your source and interface, not to a
+sound. User presets store it. Use it when a quiet recording barely reaches the threshold, or a hot
+one squashes far more than the preset expects. The presets assume peaks around −6 to −3 dBFS.
 
 ## Excite Only and Warmth Only
 

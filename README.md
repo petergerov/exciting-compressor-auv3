@@ -25,11 +25,11 @@ input ──┬─────────────────────�
 
 ## Sections
 
-- [Natural](docs/natural.md): the dry path at full dynamics
+- [Natural](docs/natural.md): the dry path at full dynamics, on the Mix plate with Blend
 - [Compressor](docs/compressor.md): threshold, ratio up to 30:1, attack, release, gain reduction
 - [Presence EQ](docs/presence-eq.md): bell or high shelf, 400 Hz to 16 kHz, up to +24 dB
 - [Warmth](docs/warmth.md): 2nd-harmonic thickness from the body of the voice
-- [Blend, Output and monitoring](docs/output.md): Blend, Output, the power and section switches, the Excite Only and Warmth Only solos, and the meters
+- [Blend, Input, Output and monitoring](docs/output.md): Blend, Input and Output, the power and section switches, the Excite Only and Warmth Only solos, and the meters
 
 22 factory presets in five groups (Start, Vocals, Instruments, Drums, Mix & Speech), plus your own:
 Save, Save As…, rename and delete. Zero latency.
