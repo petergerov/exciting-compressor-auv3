@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exciting Compressor — The Motown parallel compressor for iPhone &amp; iPad</title>
+  <meta name="description" content="The 1963 Motown trick: a vocal at full dynamics, plus a hard-compressed, brightly EQ'd copy blended in underneath. An AUv3 for iPhone and iPad — GarageBand, Logic for iPad, AUM, Loopy Pro." />
+  <meta name="keywords" content="auv3, audio unit, parallel compression, compressor, motown, vocal, presence, exciter, eq, warmth, garageband, logic, aum, loopy pro" />
+  <link rel="icon" href="AppIcon.png" />
+  <link rel="apple-touch-icon" href="AppIcon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Exciting Compressor — the Motown parallel compressor" />
+  <meta property="og:description" content="Full dynamics up front, a squashed bright copy tucked underneath. An AUv3 for iPhone and iPad." />
+  <meta property="og:image" content="AppIcon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Exciting Compressor — the Motown parallel compressor" />
+  <meta name="twitter:description" content="Presence without losing the performance. AUv3 for iPhone and iPad." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Exciting Compressor",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "iOS",
+    "description": "Parallel 'exciting' compressor after the 1963 Motown setup: a natural path plus a hard-compressed, presence-EQ'd excite path blended underneath. Audio Unit (AUv3) for iPhone and iPad.",
+    "featureList": [
+      "Natural path at full dynamics, excite path compressed up to 30:1",
+      "Presence EQ: bell or high shelf, 400 Hz to 16 kHz, up to +24 dB",
+      "Warmth: 2nd-harmonic thickness from the body of the voice",
+      "Excite Only and Warmth Only monitoring solos",
+      "22 factory presets in five groups, plus user presets: Save, Save As…, swipe to rename or delete",
+      "Full-width IN/OUT LED ladders and a gain-reduction bar",
+      "Three panel finishes — Tweed, Field Green and Slate",
+      "Six built-in demo loops: soul and gospel vocals, drums, bass, guitar, piano",
+      "Zero latency: nothing is delayed, so host delay compensation keeps the track in time",
+      "Works in GarageBand, Logic for iPad, AUM, Loopy Pro, and other AUv3 hosts"
+    ]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #ffffff;
+      --bg2:      #f6f1e7;
+      --bg3:      #fbf8f2;
+      --text:     #2a1f17;
+      --secondary:#6e6153;
+      --border:   #e2d8c6;
+      --accent:   #7a3a2e;
+      --accent2:  #5c2b26;
+      --amber:    #b0761d;
+      --muted:    #8d8172;
+      --radius:   12px;
+      --radius-lg:20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 52px;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-link {
+      color: var(--secondary); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.01em;
+      transition: color .15s;
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--accent); text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-cta:hover { color: var(--accent2); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    .hero {
+      padding: 120px 24px 80px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text);
+      max-width: 760px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--amber); }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--secondary);
+      max-width: 540px;
+      margin: 20px auto 20px;
+      line-height: 1.6;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--text); color: #fff;
+      font-size: 0.88rem; font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 980px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent);
+      font-size: 0.88rem; font-weight: 500;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .btn-secondary:hover { color: var(--accent2); }
+    .btn-secondary::after { content: " →"; }
+    .hero-img {
+      margin-top: 40px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .hero-img img { width: 100%; display: block; }
+    .hero-trust {
+      font-size: 0.78rem; color: var(--muted);
+      margin: 32px auto 0; text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.025em;
+      color: var(--text); margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--secondary);
+      max-width: 520px; line-height: 1.6;
+    }
+    .sound-note {
+      font-size: 0.78rem; color: var(--muted);
+      margin-top: 28px; max-width: 560px; line-height: 1.55;
+    }
+    .sound-section { padding: 80px 0; }
+
+    hr.divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .steps-section { background: var(--bg2); padding: 80px 0; }
+    .steps-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .steps-header { margin-bottom: 52px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .step {
+      background: var(--bg);
+      padding: 36px 32px;
+    }
+    .step-num {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--secondary); margin-bottom: 16px;
+    }
+    .step-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: 0.88rem; color: var(--secondary); line-height: 1.6; }
+
+    .shots-section { padding: 80px 0; }
+    .shots-header { max-width: 980px; margin: 0 auto 40px; padding: 0 24px; }
+    .shots-scroll {
+      display: flex; gap: 16px;
+      overflow-x: auto;
+      padding: 0 24px 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .shots-scroll::-webkit-scrollbar { display: none; }
+    .shot {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+    }
+    .shot.wide { flex: 0 0 560px; }
+    .shot img { width: 100%; display: block; }
+    .shot-label {
+      padding: 10px 14px;
+      font-size: 0.78rem; font-weight: 500; color: var(--secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .features-section { background: var(--bg2); padding: 80px 0; }
+    .features-header { margin-bottom: 52px; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .feature {
+      background: var(--bg);
+      padding: 32px 28px;
+    }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 14px; display: block; }
+    .feature h3 {
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 8px; color: var(--text);
+    }
+    .feature p { font-size: 0.85rem; color: var(--secondary); line-height: 1.65; }
+    .feature ul {
+      margin-top: 12px;
+      padding-left: 18px;
+      font-size: 0.82rem; color: var(--secondary);
+      line-height: 1.7;
+    }
+
+    .presets-section { padding: 80px 0; }
+    .preset-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .preset {
+      background: var(--bg);
+      padding: 24px 28px;
+    }
+    .preset h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .preset-group {
+      display: block;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+    .preset p { font-size: 0.85rem; color: var(--secondary); line-height: 1.6; }
+
+    .hosts-section { background: var(--bg2); padding: 80px 0; }
+    .hosts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .host-card {
+      background: var(--bg);
+      padding: 32px 28px;
+    }
+    .host-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+    .host-card p { font-size: 0.85rem; color: var(--secondary); line-height: 1.65; }
+
+    .quote-section {
+      padding: 80px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .quote {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--secondary);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+    .quote em { font-style: normal; color: var(--text); }
+
+    .cta-section {
+      background: var(--text);
+      color: #fff;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .cta-section p { font-size: 1rem; opacity: 0.6; margin-bottom: 36px; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--text);
+      font-size: 0.88rem; font-weight: 600;
+      padding: 13px 24px; border-radius: 980px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn-cta:hover { opacity: 0.88; }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; text-align: center;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; font-weight: 600; color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo img { width: 22px; height: 22px; border-radius: 5px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a {
+      font-size: 0.78rem; color: var(--secondary);
+      text-decoration: none; transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: 0.75rem; color: var(--secondary); }
+
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(12px);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner { position: relative; max-width: 720px; width: 90%; max-height: 90vh; }
+    .lb-inner img {
+      width: 100%; max-height: 82vh; object-fit: contain;
+      border-radius: var(--radius-lg); display: block; background: #111;
+    }
+    .lb-close {
+      position: absolute; top: -40px; right: 0;
+      background: none; border: none; color: #fff;
+      font-size: 1.6rem; cursor: pointer; opacity: 0.7;
+      line-height: 1;
+    }
+    .lb-close:hover { opacity: 1; }
+    .lb-label {
+      text-align: center; color: rgba(255,255,255,0.6);
+      font-size: 0.78rem; margin-top: 12px;
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .steps-grid, .features-grid, .hosts-grid, .preset-list { grid-template-columns: 1fr; }
+      .shot.wide { flex: 0 0 280px; }
+    }
+  </style>
+  <style>
+    .credits-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 0.88rem; }
+    .credits-table th, .credits-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .credits-table th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .credits-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .credits-section { padding: 80px 0; background: var(--bg3); }
+    .story { max-width: 720px; margin: 0 auto; }
+    .story p { font-size: 1.02rem; line-height: 1.7; color: var(--secondary); margin-bottom: 18px; }
+    .story p strong, .story p em { color: var(--text); }
+    .story a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .feature a.more { display: inline-block; margin-top: 10px; font-size: 0.85rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+    .feature a.more:hover { color: var(--accent2); }
+    @media (max-width: 700px) { .credits-table td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="AppIcon.png" alt="Exciting Compressor" />
+    Exciting Compressor
+  </a>
+  <div class="nav-links">
+    <a href="#story" class="nav-link">The story</a>
+    <a href="#the-trick" class="nav-link">The trick</a>
+    <a href="#how-it-works" class="nav-link">How it works</a>
+    <a href="#controls" class="nav-link">Controls</a>
+    <a href="#presets" class="nav-link">Presets</a>
+    <a href="#hosts" class="nav-link">In your DAW</a>
+  </div>
+  <a href="#get" class="nav-cta js-store">Get the app</a>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">AUv3 · iPhone &amp; iPad · GarageBand · Logic · AUM · Loopy Pro</span>
+  <h1>Presence, the <em>Motown</em> way.</h1>
+  <p>In 1963 Lawrence Horn ran a vocal down two console channels: one untouched, one compressed “the h**l out of it” and given a ton of top — then brought that one up just enough. The singer keeps every dynamic; the record gets excitement. Exciting Compressor is that setup as one insert.</p>
+  <div class="hero-actions">
+    <a href="#get" class="btn-primary js-store">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      <span class="js-store-label">Coming to the App Store</span>
+    </a>
+    <a href="#the-trick" class="btn-secondary">How the trick works</a>
+  </div>
+  <div class="hero-img" onclick="openLightbox('images/panel-ipad.jpg', 'Exciting Compressor on iPad — Tweed finish')">
+    <img src="images/panel-ipad.jpg" alt="Exciting Compressor on iPad: sand-lacquered rack panel with Natural, Excite and Output plates, full-width IN/OUT meters" />
+  </div>
+  <p class="hero-trust">Free · 7-day trial · then $2.99 once &nbsp;·&nbsp; Open the app, tap Play, then load Exciting Compressor in your host</p>
+</section>
+
+<hr class="divider" />
+
+<section class="sound-section" id="story">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="section-eyebrow">The story</div>
+      <h2 class="section-title">Before the exciter, there was a Y-cord</h2>
+    </div>
+    <div class="story">
+      <p>In the fifties the singer sat far in front of the band. Motown flipped that: it was selling <em>excitement</em>, and excitement was the rhythm, so the band came up and the vocal had to survive at its level. The usual fix — heavy compression and a big boost around 5&nbsp;kHz — got the words through, but in Bob Dennis’s words it “took the life &amp; natural dynamics out of the vocal.”</p>
+      <p>In 1963 Motown engineer <strong>Lawrence Horn</strong> split the vocal across two console channels. One stayed natural, at full level, with the reverb. The other went through a compressor first — he “compressed the h**l out of it” — and got a ton of top. Then he brought that second channel up “just enough to add excitement and presence.” Every syllable cut through; the voice still sounded like a person.</p>
+      <p>Robert “Bob” Dennis wrote the technique down as <em>The Exciting Compressor</em>, No.&nbsp;2 of his <em>Motown Engineering Series</em> — the name is his. When producers later asked him for one of the new 1970s exciter boxes, he told them he had something better. His notes read like presets: 5–8&nbsp;kHz for vocals, 3–5&nbsp;kHz for guitars, 800&nbsp;Hz–1.5&nbsp;kHz for bass. This plug-in is that setup, on one insert.</p>
+      <p><a href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/story.md">Read the whole story →</a></p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="sound-section" id="the-trick">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="section-eyebrow">Parallel compression, 1963</div>
+      <h2 class="section-title">Two channels, one voice</h2>
+      <p class="section-sub">Horn’s routing, as one insert. Nothing is squashed that you didn’t ask for: the compression only ever adds, underneath.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">Natural</div>
+        <span class="step-icon">◯</span>
+        <h3>The performance, untouched.</h3>
+        <p>The dry signal at full level. Every swell, every whisper, exactly as sung — this path is never compressed or delayed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Excite</div>
+        <span class="step-icon">◆</span>
+        <h3>Squashed hard, made bright.</h3>
+        <p>A copy compressed up to 30:1, then a big presence boost — 5–8 kHz for vocals, 3–5 kHz for guitars, around 1 kHz for bass. Auto makeup keeps it at a usable level.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Blend</div>
+        <span class="step-icon">↗</span>
+        <h3>Just enough.</h3>
+        <p>Bring the excite path up under the natural one until the voice steps forward. Quiet syllables come up, loud ones stay natural — presence without a squashed sound.</p>
+      </div>
+    </div>
+    <p class="sound-note">Exciting Compressor is an original effect built from Robert Dennis’s published description of the technique (© 1997, 1999 Robert Dennis). It is not affiliated with or endorsed by Motown Records, Robert Dennis, the estate of Lawrence Horn or any artist, and the demo audio is original material by ccMixter artists, not Motown recordings.</p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="steps-section" id="how-it-works">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="section-eyebrow">Simple by design</div>
+      <h2 class="section-title">Up and running in 3 steps</h2>
+      <p class="section-sub">The companion app is a real host, not an empty wrapper. Hear the effect before you open a DAW.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <span class="step-icon">▶</span>
+        <h3>Open and tap Play</h3>
+        <p>Launch Exciting Compressor once and tap Play: a soul vocal runs through the effect. Switch to the gospel vocal, drums, bass, guitar or piano loop — or open a file of your own.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <span class="step-icon">🎛</span>
+        <h3>Load it in your host</h3>
+        <p>That first launch registers the Audio Unit. In <strong>GarageBand</strong>, <strong>Logic for iPad</strong>, <strong>AUM</strong>, <strong>Loopy Pro</strong> and other AUv3 hosts it appears as <strong>Exciting Compressor</strong> (manufacturer Gerov).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <span class="step-icon">◎</span>
+        <h3>Pick a preset, then Blend</h3>
+        <p>Start from a preset for your source, then set Blend by ear. <strong>Excite Only</strong> lets you hear what you are adding while you set the compressor and EQ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="shots-section" id="screenshots">
+  <div class="shots-header">
+    <div class="section-eyebrow">In a host</div>
+    <h2 class="section-title">Real hardware, drawn from scratch.</h2>
+    <p class="section-sub">Lacquered plate, screwed-down sub-plates, bakelite knobs in brass collars, illuminated solo buttons and smoked-glass readouts — all drawn procedurally, sharp at any size your host gives it. Tap a screenshot for a larger view.</p>
+  </div>
+  <div class="shots-scroll">
+    <div class="shot wide" onclick="openLightbox('images/panel-ipad.jpg', 'iPad — Tweed finish, soul vocal playing')">
+      <img src="images/panel-ipad.jpg" alt="Exciting Compressor on iPad in the Tweed finish" />
+      <div class="shot-label">iPad — Tweed</div>
+    </div>
+    <div class="shot" onclick="openLightbox('images/panel-iphone.jpg', 'iPhone — Field Green finish, drums playing')">
+      <img src="images/panel-iphone.jpg" alt="Exciting Compressor on iPhone in the Field Green finish, plates stacked" />
+      <div class="shot-label">iPhone — Field Green</div>
+    </div>
+    <div class="shot" onclick="openLightbox('images/detail-excite.jpg', 'The Excite plate: compressor, gain reduction, presence EQ, warmth and Blend')">
+      <img src="images/detail-excite.jpg" alt="Close-up of the Excite plate: compressor knobs, gain-reduction bar, presence EQ and Blend" />
+      <div class="shot-label">Excite, up close</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="features-section" id="controls">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-eyebrow">Natural · Excite · Output</div>
+      <h2 class="section-title">Everything on one panel</h2>
+      <p class="section-sub">Two paths in parallel from the input, summed at the output. Defaults are the 1963 vocal setup, so a new instance already sounds right on a lead vocal.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="feature-icon">◯</span>
+        <h3>Natural</h3>
+        <p>The dry path at full dynamics. Pull it down to hear more of the excite path, or all the way to mute it.</p>
+        <ul>
+          <li>Level — −∞ to +6 dB</li>
+        </ul>
+        <a class="more" href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/natural.md">More about Natural →</a>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◆</span>
+        <h3>Compressor</h3>
+        <p>Hard and fast by design: a 6 dB soft knee, a stereo-linked detector so the image doesn’t wander, and auto makeup that brings a −18 dBFS signal back to unity.</p>
+        <ul>
+          <li>Threshold — −60 to 0 dB</li>
+          <li>Ratio — 1:1 to 30:1</li>
+          <li>Attack — 0.1 to 100 ms · Release — 10 ms to 2 s</li>
+          <li>Gain reduction bar, 0–30 dB</li>
+        </ul>
+        <a class="more" href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/compressor.md">More about the compressor →</a>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✦</span>
+        <h3>Presence EQ</h3>
+        <p>“A ton” of top, on the compressed copy only. Bell for a focused bite, high shelf for air.</p>
+        <ul>
+          <li>Freq — 400 Hz to 16 kHz</li>
+          <li>Boost — 0 to +24 dB · Q — 0.3 to 4</li>
+          <li>Bell or Shelf</li>
+        </ul>
+        <a class="more" href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/presence-eq.md">More about the EQ →</a>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◐</span>
+        <h3>Warmth</h3>
+        <p>Rounder, thicker voice: 2nd-harmonic content generated from the body of the voice (90–500 Hz) and mixed into the excite path. No fizz, no sibilance, no oversampling delay.</p>
+        <a class="more" href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/warmth.md">More about Warmth →</a>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⇅</span>
+        <h3>Blend and Output</h3>
+        <p>Blend sets how much excite path reaches the mix. Output trims the sum, −24 to +12 dB.</p>
+        <a class="more" href="https://github.com/petergerov/exciting-compressor-auv3/blob/main/docs/output.md">More about Output →</a>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◉</span>
+        <h3>Excite Only · Warmth Only</h3>
+        <p>Illuminated solo buttons, like a console: hear the whole excite path, or just what Warmth adds, while you dial it in. One switches the other off.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">▮</span>
+        <h3>IN and OUT at a glance</h3>
+        <p>LED ladders across the full width of the panel — up to 60 lamps over 48 dB, aqua into amber into red — with channel lamps that show which path you are hearing.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◧</span>
+        <h3>Three panel finishes</h3>
+        <p>Tweed, Field Green and Slate, on the rotary switch next to the name. Only the look changes.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⏱</span>
+        <h3>Zero latency</h3>
+        <p>No lookahead, no oversampling: the natural path is never delayed, so hosts with delay compensation keep your track exactly in time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="presets-section" id="presets">
+  <div class="container">
+    <div class="section-eyebrow">Factory presets</div>
+    <h2 class="section-title">Start from your source</h2>
+    <p class="section-sub">Twenty-two starting points in five groups — Start, Vocals, Instruments, Drums, Mix &amp; Speech — in the panel’s preset window and in your host. <strong>Save As…</strong> keeps your own next to them; swipe one to rename or delete it. A red dot by the name means you have edited it — tap it to go back.</p>
+    <div class="preset-list">
+      <div class="preset">
+        <span class="preset-group">Start</span>
+        <h3>Motown Lead Vocal</h3>
+        <p>The 1963 vocal setup: 20:1, 6.5 kHz, Blend &minus;12 dB. A new instance starts here.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Start</span>
+        <h3>Init</h3>
+        <p>Natural only, Blend all the way down.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Round Lead Vocal</h3>
+        <p>Warmth adds roundness under the presence.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Vocal Air</h3>
+        <p>8 kHz shelf for breath and air.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Backing Vocals</h3>
+        <p>Denser, brighter blend for stacks.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Subtle Presence</h3>
+        <p>Barely there until you switch it off.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Breathy Ballad</h3>
+        <p>Closeness and air for soft, quiet takes.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Rock Vocal</h3>
+        <p>Aggressive mid push that cuts through guitars.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Rap Vocal</h3>
+        <p>Upfront and intelligible over busy beats.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Vocals</span>
+        <h3>Thin Vocal Fix</h3>
+        <p>Body and roundness for a thin recording.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Guitar Bite</h3>
+        <p>4 kHz edge for electric guitar.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Acoustic Sparkle</h3>
+        <p>Air over strummed acoustic guitar.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Bass Growl</h3>
+        <p>1.1 kHz growl so bass reads on small speakers.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Bass Definition</h3>
+        <p>Finger detail and harmonics for a DI bass.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Piano Forward</h3>
+        <p>Brings a piano forward without hardening it.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Instruments</span>
+        <h3>Horn Section</h3>
+        <p>Brightness and bite for brass.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Drums</span>
+        <h3>Snare Fatten</h3>
+        <p>Squashed body and crack under the dry hit.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Drums</span>
+        <h3>Drum Bus Smash</h3>
+        <p>Parallel squash with top end, New York style.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Drums</span>
+        <h3>Overhead Air</h3>
+        <p>Cymbal shimmer that stays under the hits.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Mix &amp; Speech</span>
+        <h3>Mix Bus Sheen</h3>
+        <p>Gentle air and glue over a full mix.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Mix &amp; Speech</span>
+        <h3>Mix Density</h3>
+        <p>Thickens a mix with little change in tone.</p>
+      </div>
+      <div class="preset">
+        <span class="preset-group">Mix &amp; Speech</span>
+        <h3>Spoken Word</h3>
+        <p>Clear, close speech for podcasts and voice-over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section class="hosts-section" id="hosts">
+  <div class="container">
+    <div class="section-eyebrow">Audio Unit</div>
+    <h2 class="section-title">Where it shows up</h2>
+    <p class="section-sub">Install the app, open it once, then look for <strong>Exciting Compressor</strong> in any AUv3 host. Type <strong>aufx</strong>, subtype <strong>ExCp</strong>, manufacturer <strong>Grov</strong>.</p>
+    <div class="hosts-grid">
+      <div class="host-card">
+        <h3>GarageBand</h3>
+        <p>Audio FX → Audio Unit Extensions → Exciting Compressor. Works on an Audio Recorder track or any audio track.</p>
+      </div>
+      <div class="host-card">
+        <h3>Logic for iPad</h3>
+        <p>Audio Units → Gerov → Exciting Compressor. Same editor, same presets as in the app. Zero latency, so the track stays in time.</p>
+      </div>
+      <div class="host-card">
+        <h3>AUM, Loopy Pro and others</h3>
+        <p>AUM, Loopy Pro, Cubasis, BeatMaker and other AUv3 hosts list it as Exciting Compressor. Open the app once if it does not appear yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="credits-section" id="demo-audio">
+  <div class="container">
+    <div class="section-eyebrow">Demo audio</div>
+    <h2 class="section-title">The loops in the app</h2>
+    <p class="section-sub">Each demo loop is an eight-bar excerpt of a recording shared on <a href="https://ccmixter.org">ccMixter</a> under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>: looped and level-normalized, otherwise unprocessed. The recordings are not endorsed by their authors.</p>
+    <table class="credits-table">
+      <thead><tr><th>Loop</th><th>Work</th><th>Artist</th><th>License</th></tr></thead>
+      <tbody>
+        <tr><td>Soul Vocal</td><td><a href="https://ccmixter.org/files/admiralbob77/30047">Light Me On Fire (pella)</a></td><td>Admiral Bob</td><td>CC BY 3.0</td></tr>
+        <tr><td>Gospel Vocal</td><td><a href="https://ccmixter.org/files/libraryowl/23234">Wade in the Water</a> (traditional)</td><td>libraryowl</td><td>CC BY 3.0</td></tr>
+        <tr><td>Drums</td><td><a href="https://ccmixter.org/files/admiralbob77/57345">Hope is a Dangerous Thing</a> — drums stem</td><td>Admiral Bob</td><td>CC BY 3.0</td></tr>
+        <tr><td>Bass</td><td><a href="https://ccmixter.org/files/admiralbob77/57345">Hope is a Dangerous Thing</a> — fretless bass stem</td><td>Admiral Bob</td><td>CC BY 3.0</td></tr>
+        <tr><td>Guitar</td><td><a href="https://ccmixter.org/files/admiralbob77/26995">Tell Somebody</a> — rhythm guitar stem</td><td>Admiral Bob</td><td>CC BY 3.0</td></tr>
+        <tr><td>Piano</td><td><a href="https://ccmixter.org/files/admiralbob77/57345">Hope is a Dangerous Thing</a> — piano stem</td><td>Admiral Bob</td><td>CC BY 3.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="quote-section">
+  <p class="quote">Compress it the h**l out of it, give it a ton of top — then bring it up <em>just enough</em>.</p>
+</div>
+
+<section class="cta-section" id="get">
+  <h2>Put that record presence on your track.</h2>
+  <p>iPhone and iPad · iOS 18+ · Free download, 7-day trial, then one-time unlock. No account. Open the app, tap Play, then load the same effect in your DAW.</p>
+  <a href="#get" class="btn-cta js-store">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    <span class="js-store-label">Coming to the App Store</span>
+  </a>
+</section>
+
+<footer>
+  <a class="footer-logo" href="#">
+    <img src="AppIcon.png" alt="Exciting Compressor" />
+    Exciting Compressor
+  </a>
+  <div class="footer-links">
+    <a href="https://github.com/petergerov/exciting-compressor-auv3">GitHub</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="https://github.com/petergerov/exciting-compressor-auv3/issues">Support</a>
+    <a href="#demo-audio">Demo audio credits</a>
+    <a href="https://gigsongbook.com">Gig Songbook</a>
+  </div>
+  <p>© 2026 Gerov. An original effect — not affiliated with Motown Records, any recording artist or third-party plug-in.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="images/panel-ipad.jpg" alt="Exciting Compressor panel" />
+    <div class="lb-label" id="lightbox-label">Exciting Compressor on iPad</div>
+  </div>
+</div>
+
+<script>
+  // Set to the live App Store listing once it exists. Until then the
+  // buttons stay "Coming to the App Store" and point at this page.
+  // Apple devices get the itms-apps:// form so the link opens the App
+  // Store app directly instead of bouncing through Safari.
+  const APP_STORE_URL = "";
+
+  function openLightbox(src, label) {
+    if (src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-label").textContent = label || "";
+    }
+    document.getElementById("lightbox").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  (function () {
+    if (!APP_STORE_URL) return;
+    var href = APP_STORE_URL;
+    var isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+    if (isApple) href = href.replace("https://apps.apple.com", "itms-apps://apps.apple.com");
+    document.querySelectorAll(".js-store").forEach(function (a) { a.href = href; });
+    document.querySelectorAll(".js-store-label").forEach(function (s) { s.textContent = "Download on the App Store"; });
+  })();
+</script>
+
+</body>
+</html>
