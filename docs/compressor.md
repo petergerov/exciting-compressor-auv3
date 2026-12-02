@@ -12,6 +12,7 @@ loud ones, so the added presence is always there and never jumps out on a peak.
 | **Ratio** | 1:1 to 30:1 | 20:1 | How hard it squashes above the threshold. 20:1 and up acts like a limiter. |
 | **Attack** | 0.1 to 100 ms | 2 ms | How fast it clamps down. Fast catches consonants. Slower lets the front of each note through. |
 | **Release** | 10 ms to 2 s | 150 ms | How fast it lets go. Longer is smoother between phrases. Shorter is denser and pumps more. |
+| **Switch** | On / Off | On | Off sends the excite path through uncompressed. The detector keeps running, so switching back on picks up mid-phrase. |
 
 It has a 6 dB soft knee and a stereo-linked detector, so the stereo image doesn't wander. **Auto
 makeup gain** brings a −18 dBFS signal back to unity, so turning the threshold down doesn't make

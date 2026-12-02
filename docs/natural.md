@@ -9,9 +9,10 @@ blended in under it, so this is what keeps a vocal sounding like a person.
 | Control | Range | Default | What it does |
 |---|---|---|---|
 | **Level** | −∞ (mute) to +6 dB | 0 dB | How loud the dry path is in the sum. At the bottom of its travel it is muted. |
+| **Switch** | On / Off | On | Takes the natural path out without moving Level. |
 
-The **Natural** lamp shows whether this path reaches the output. It goes dark when Level is at the
-bottom, or when **Excite Only** or **Warmth Only** is on.
+The **Natural** lamp shows whether this path reaches the output. It goes dark when the switch is off,
+Level is at the bottom, **Excite Only** or **Warmth Only** is on, or the effect is bypassed.
 
 ## How to use it
 

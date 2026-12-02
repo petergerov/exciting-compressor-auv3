@@ -12,6 +12,7 @@ harder than you ever would on the main track.
 | **Boost** | 0 to +24 dB | +15 dB | How much. The defaults really are this big. |
 | **Q** | 0.3 to 4 | 0.7 | Width of the bell. Lower is broader. It also shapes the knee of the shelf. |
 | **Bell / Shelf** | | Bell | Bell for a focused bite, high shelf for air. |
+| **Switch** | On / Off | On | Takes the boost out, and the **Warmth** on the same row with it. Compare with the EQ in and out. |
 
 ## Where to put it
 
