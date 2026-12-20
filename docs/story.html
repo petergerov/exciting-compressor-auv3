@@ -41,9 +41,9 @@
       font-size: 0.95rem; font-weight: 600; color: var(--text); text-decoration: none;
     }
     .nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
-    .nav-right { display: flex; gap: 28px; align-items: center; }
-    .nav-link { color: var(--secondary); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color .15s; }
-    .nav-link:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-link { color: var(--secondary); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.01em; transition: color .15s; }
+    .nav-link:hover, .nav-link.current { color: var(--text); }
     .nav-cta { font-size: 0.82rem; font-weight: 500; color: var(--accent); text-decoration: none; transition: color .15s; }
     .nav-cta:hover { color: var(--accent2); }
 
@@ -140,7 +140,7 @@
 
     @media (max-width: 700px) {
       nav { padding: 0 20px; }
-      .nav-link { display: none; }
+      .nav-links { display: none; }
       .freqs { grid-template-columns: 1fr; }
     }
   </style>
@@ -152,11 +152,16 @@
     <img src="AppIcon.png" alt="Exciting Compressor" />
     Exciting Compressor
   </a>
-  <div class="nav-right">
-    <a href="index.html" class="nav-link">Home</a>
+  <div class="nav-links">
+    <a href="story.html" class="nav-link current" aria-current="page">The story</a>
     <a href="index.html#the-trick" class="nav-link">The trick</a>
-    <a href="https://apps.apple.com/app/exciting-compressor-auv3/id6841937913" class="nav-cta js-store">Get the app</a>
+    <a href="index.html#playing-it" class="nav-link">Playing it</a>
+    <a href="index.html#how-it-works" class="nav-link">How it works</a>
+    <a href="index.html#controls" class="nav-link">Controls</a>
+    <a href="index.html#presets" class="nav-link">Presets</a>
+    <a href="index.html#hosts" class="nav-link">In your DAW</a>
   </div>
+  <a href="https://apps.apple.com/app/exciting-compressor-auv3/id6841937913" class="nav-cta js-store">Get the app</a>
 </nav>
 
 <header>
