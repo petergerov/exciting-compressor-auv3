@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The story behind Exciting Compressor — Motown, 1963</title>
+  <meta name="description" content="How Motown engineer Lawrence Horn split a vocal across two console channels in 1963, how Bob Dennis named it the Exciting Compressor, and how that setup became one AUv3 insert." />
+  <link rel="icon" href="AppIcon.png" />
+  <link rel="apple-touch-icon" href="AppIcon.png" />
+  <meta name="apple-itunes-app" content="app-id=6841937913" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The story behind Exciting Compressor" />
+  <meta property="og:description" content="Before the exciter, there was a Y-cord: the 1963 Motown vocal trick, and how it became a plug-in." />
+  <meta property="og:image" content="AppIcon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The story behind Exciting Compressor" />
+  <meta name="twitter:description" content="Before the exciter, there was a Y-cord: the 1963 Motown vocal trick, and how it became a plug-in." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --bg3: #fbf8f2; --text: #2a1f17; --secondary: #6e6153;
+      --border: #e2d8c6; --accent: #7a3a2e; --accent2: #5c2b26;
+      --amber: #b0761d; --muted: #8d8172; --radius-lg: 20px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 52px;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.95rem; font-weight: 600; color: var(--text); text-decoration: none;
+    }
+    .nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .nav-right { display: flex; gap: 28px; align-items: center; }
+    .nav-link { color: var(--secondary); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color .15s; }
+    .nav-link:hover { color: var(--text); }
+    .nav-cta { font-size: 0.82rem; font-weight: 500; color: var(--accent); text-decoration: none; transition: color .15s; }
+    .nav-cta:hover { color: var(--accent2); }
+
+    header {
+      padding: 128px 24px 56px; text-align: center;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.08;
+      max-width: 760px; margin: 0 auto 20px;
+    }
+    header h1 em { font-style: normal; color: var(--amber); }
+    header p {
+      font-size: 1.1rem; color: var(--secondary); line-height: 1.6;
+      max-width: 560px; margin: 0 auto;
+    }
+
+    article { max-width: 680px; margin: 0 auto; padding: 0 24px 72px; }
+    article h2 {
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 56px 0 18px;
+    }
+    article p {
+      font-size: 1.05rem; line-height: 1.75; color: var(--secondary); margin-bottom: 20px;
+    }
+    article p strong, article p em, article li strong, article li em { color: var(--text); }
+    article ul { list-style: none; margin: 0 0 22px; }
+    article li {
+      position: relative; padding-left: 22px; margin-bottom: 12px;
+      font-size: 1.05rem; line-height: 1.7; color: var(--secondary);
+    }
+    article li::before {
+      content: ""; position: absolute; left: 4px; top: 0.72em;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
+    }
+    article a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    article a:hover { color: var(--accent2); }
+
+    .pull {
+      margin: 44px 0; padding: 28px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.4; color: var(--secondary); text-align: center;
+    }
+    .pull em { font-style: normal; color: var(--text); }
+
+    .freqs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 28px;
+    }
+    .freq {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 16px; text-align: center;
+    }
+    .freq b { display: block; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--text); margin-bottom: 4px; }
+    .freq span { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+    figure { margin: 36px 0; }
+    figure img { width: 100%; display: block; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    figcaption { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    .credits {
+      margin-top: 56px; padding: 24px 26px; background: var(--bg3);
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .credits h2 { margin: 0 0 10px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .credits p { font-size: 0.88rem; line-height: 1.65; margin: 0; }
+
+    .cta-section { background: var(--text); color: #fff; padding: 80px 24px; text-align: center; }
+    .cta-section h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .cta-section p { font-size: 1rem; opacity: 0.6; margin-bottom: 36px; }
+    .cta-actions { display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--text); font-size: 0.88rem; font-weight: 600;
+      padding: 13px 24px; border-radius: 980px; text-decoration: none; transition: opacity .15s;
+    }
+    .btn-cta:hover { opacity: 0.88; }
+    .btn-ghost { color: rgba(255,255,255,0.75); font-size: 0.88rem; font-weight: 500; text-decoration: none; }
+    .btn-ghost:hover { color: #fff; }
+
+    footer {
+      padding: 40px 24px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 0.78rem; color: var(--secondary); text-decoration: none; transition: color .15s; }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: 0.75rem; color: var(--secondary); }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-link { display: none; }
+      .freqs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="AppIcon.png" alt="Exciting Compressor" />
+    Exciting Compressor
+  </a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="index.html#the-trick" class="nav-link">The trick</a>
+    <a href="https://apps.apple.com/app/exciting-compressor-auv3/id6841937913" class="nav-cta js-store">Get the app</a>
+  </div>
+</nav>
+
+<header>
+  <span class="eyebrow">The story · Motown, 1963</span>
+  <h1>Before the exciter, there was a <em>Y-cord</em>.</h1>
+  <p>How a Motown engineer kept a singer alive inside a loud band, how a colleague named it decades later, and how that setup became one insert.</p>
+</header>
+
+<article>
+  <h2>A voice that had to fight the band</h2>
+  <p>Listen to a vocal record from the 1950s and the singer is right in your lap. Sinatra, Elvis and Ricky Nelson sit far in front of the band, wrapped in reverb, while the music waits somewhere behind them. In the early sixties, Motown turned that balance around. Motown was selling <em>excitement</em>, and excitement was the rhythm: the groove the kids danced to. So the band came up and the vocal came down to meet it.</p>
+  <p>That created a problem every engineer in the building knew. If the lyrics were going to survive at that level, the vocal needed heavy compression so the quiet words wouldn’t drown, and a big boost around 5&nbsp;kHz so it could cut. It worked, but at a cost. In Bob Dennis’s words, it “took the life &amp; natural dynamics out of the vocal.”</p>
+
+  <h2>Two channels, one voice</h2>
+  <p>In 1963, Motown engineer <strong>Lawrence Horn</strong> tried something simple. He split the vocal across two console channels.</p>
+  <ul>
+    <li><strong>The first channel stayed natural.</strong> It got very little EQ and the reverb, and it ran at full level. That was the singer, every swell and whisper intact.</li>
+    <li><strong>The second channel went through a compressor first.</strong> Horn “compressed the h**l out of it” and added “a ton of high-frequency equalization.”</li>
+    <li><strong>Then he blended them.</strong> The natural channel carried the performance. The squashed, bright channel came up “just enough to add excitement and presence.”</li>
+  </ul>
+  <p>According to the article, nothing in the music ever stepped on the vocal again: you could hear every syllable, and the voice still sounded like a person. The technique has a name today, parallel compression, but at Motown it was simply how a vocal got through a busy record.</p>
+
+  <p class="pull">Compress it the h**l out of it, give it a ton of top — then bring it up <em>just enough</em>.</p>
+
+  <h2>The engineer who gave it a name</h2>
+  <p>Robert “Bob” Dennis wrote it down decades later as <em>The Exciting Compressor</em>, number two in his <em>Motown Engineering Series</em> (©&nbsp;1997, 1999). The name was his. The idea, he believed, was Horn’s.</p>
+  <p>Dennis also had a reason to write it down. In the seventies, the Aphex Aural Exciter and its clones became the standard way to brighten a vocal by adding generated high end. He wasn’t impressed: to his ears it added excitement but destroyed the voice’s natural character. When a producer asked him for an exciter, he answered that he had something better, and says every client he used it on was happy with the result.</p>
+  <p>He added notes that read like starting presets for the exciting channel:</p>
+  <div class="freqs">
+    <div class="freq"><b>5 – 8 kHz</b><span>Vocals</span></div>
+    <div class="freq"><b>3 – 5 kHz</b><span>Guitars</span></div>
+    <div class="freq"><b>800 Hz – 1.5 kHz</b><span>Bass guitar</span></div>
+  </div>
+  <p>And he pointed out that the trick works on far more than vocals.</p>
+
+  <h2>From a patch bay to a plug-in</h2>
+  <p>At Motown the trick took a Y-cord at the patch bay and two console channels. In a DAW it usually takes a duplicated track, a send, a compressor, an EQ, and some care to keep both paths aligned. Exciting Compressor puts the whole setup on one insert.</p>
+  <ul>
+    <li><strong>Natural</strong> is Horn’s first channel: the dry signal at full dynamics, never compressed or delayed.</li>
+    <li><strong>Excite</strong> is his second channel: a compressor that goes to 30:1, then a presence EQ with up to +24&nbsp;dB of bell or high-shelf boost.</li>
+    <li><strong>Blend</strong> is the fader he brought up “just enough.”</li>
+    <li><strong>The defaults are the 1963 vocal setup</strong>, so a fresh instance already sounds like the article. The presets carry Dennis’s frequency notes over to guitars, bass, drums, piano and full mixes.</li>
+  </ul>
+
+  <figure>
+    <img src="images/panel-ipad.jpg" alt="Exciting Compressor on iPad: sand-lacquered rack panel with Mix, Excite and Master plates" />
+    <figcaption>Horn’s two channels and the blend fader, on one panel.</figcaption>
+  </figure>
+
+  <p>A few things go beyond the original.</p>
+  <ul>
+    <li><strong>Auto makeup gain</strong> keeps the hard-compressed path at a usable level, so Blend works like a real blend control.</li>
+    <li><strong>Warmth</strong> adds second-harmonic thickness from the body of the voice. It is the roundness a console channel driven hard would have added, with none of the fizz Dennis disliked in exciters.</li>
+    <li><strong>Excite Only</strong> and <strong>Warmth Only</strong> solo what you are adding, the way you’d solo a channel on a desk.</li>
+    <li><strong>Zero latency.</strong> Both paths stay sample-aligned, with nothing to compensate.</li>
+  </ul>
+  <p>Reverb stays out, on purpose. Horn put it on the natural channel, and your DAW has better rooms than any plug-in should duplicate.</p>
+
+  <section class="credits">
+    <h2>Credits</h2>
+    <p>The technique is credited to Lawrence Horn (Motown, 1963). The name and the description come from Robert Dennis, <em>Motown Engineering Series No.&nbsp;2: The Exciting Compressor</em> (©&nbsp;1997, 1999 Robert Dennis). Quotations are short excerpts from that article. Exciting Compressor is an original effect. It is not affiliated with or endorsed by Motown Records, Robert Dennis, or the estate of Lawrence Horn.</p>
+  </section>
+</article>
+
+<section class="cta-section">
+  <h2>Put that record presence on your track.</h2>
+  <p>iPhone and iPad · iOS 18+ · Free download, 7-day trial, then one-time unlock.</p>
+  <div class="cta-actions">
+    <a href="https://apps.apple.com/app/exciting-compressor-auv3/id6841937913" class="btn-cta js-store">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+    <a href="index.html#the-trick" class="btn-ghost">How the trick works →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="https://github.com/petergerov/exciting-compressor-auv3">GitHub</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="https://github.com/petergerov/exciting-compressor-auv3/issues">Support</a>
+  </div>
+  <p>© 2026 Gerov. An original effect — not affiliated with Motown Records, any recording artist or third-party plug-in.</p>
+</footer>
+
+<script>
+  // Apple devices open the listing in the App Store app directly.
+  (function () {
+    if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) return;
+    document.querySelectorAll(".js-store").forEach(function (a) {
+      a.href = a.href.replace("https://apps.apple.com", "itms-apps://apps.apple.com");
+    });
+  })();
+</script>
+
+</body>
+</html>
